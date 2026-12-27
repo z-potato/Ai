@@ -70,3 +70,43 @@ node --check web/app.js
 接口参考：[通义千问 OpenAI 兼容接口](https://www.alibabacloud.com/help/en/model-studio/compatibility-of-openai-with-dashscope)、[Ollama API](https://docs.ollama.com/api)。
 
 语音接口：[豆包一句话识别](https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-automatic-speech-recognition-websocket?lang=zh)、[豆包语音合成](https://docs.volcengine.com/docs/doubao-voice/unidirectional-streaming-text-to-speech-http?lang=zh)。
+
+
+## 环境重建与仓库规则
+
+虚拟环境、依赖目录和密钥**只存在于本机**，仓库里只保存依赖清单与重建命令。
+
+### 一键重建环境
+
+```powershell
+.\setup_env.ps1                        # 重建全部
+.\setup_env.ps1 -Project Invoice       # 只重建报销助手
+.\setup_env.ps1 -Project Voice -Force  # 强制删除后重建
+```
+
+脚本优先读取 `requirements.lock.txt`（版本精确），没有则用 `requirements.txt`，在本机创建 `venv` 并安装依赖，默认走清华镜像。
+
+| 项目 | 依赖清单 | 说明 |
+|---|---|---|
+| Invoice | requirements.lock.txt | PyQt6 报销助手，原环境 Python 3.13.1 |
+| Knowledge_Service | requirements.txt | FastAPI 知识服务 |
+| Voice | requirements.txt | faster-whisper 语音模块 |
+
+`jarvis.py` 与 `web/` 只用标准库，无需虚拟环境。
+
+### 不入库的内容
+
+`venv/`、`node_modules/`、`__pycache__/`、`.env`、`*.log` 由三层规则拦截：
+
+1. **全局忽略** `~/.gitignore_global`——对本机所有仓库生效
+2. **仓库忽略** `.gitignore`——本仓库生效
+3. **提交拦截** `hooks/pre-commit`——误加进索引时直接拒绝提交
+
+新机器克隆后执行一次：
+
+```powershell
+git config core.hooksPath hooks
+.\setup_env.ps1
+```
+
+`.env` 等密钥不随仓库同步，需从密码管理器或私有备份恢复；字段参考各项目的 `.env.example`。
