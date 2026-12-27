@@ -98,15 +98,17 @@ node --check web/app.js
 
 `venv/`、`node_modules/`、`__pycache__/`、`.env`、`*.log` 由三层规则拦截：
 
-1. **全局忽略** `~/.gitignore_global`——对本机所有仓库生效
+1. **全局忽略** `hooks/gitignore_global`（规则模板存于仓库）→ 由脚本安装为 `~/.gitignore_global`，对本机所有仓库生效
 2. **仓库忽略** `.gitignore`——本仓库生效
 3. **提交拦截** `hooks/pre-commit`——误加进索引时直接拒绝提交
+
+三层规则源文件全部放在 `hooks/` 下随仓库同步，**不需要手动复制任何文件**。
 
 新机器克隆后执行一次：
 
 ```powershell
-git config core.hooksPath hooks
-.\setup_env.ps1
+.\install_rules.ps1   # 安装全局忽略 + 启用提交拦截 + 自检
+.\setup_env.ps1       # 按依赖清单重建虚拟环境
 ```
 
 `.env` 等密钥不随仓库同步，需从密码管理器或私有备份恢复；字段参考各项目的 `.env.example`。

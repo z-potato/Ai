@@ -1,0 +1,61 @@
+# ============================================================
+# 全局 Git 忽略规则模板
+# 本文件是唯一真相源，由 install_rules.ps1 安装为本机的
+# ~/.gitignore_global，并写入 git config --global core.excludesFile
+# 修改本文件后，在新老机器上重跑 install_rules.ps1 即可同步
+# 原则：依赖、缓存、密钥、系统产物永不入库
+# ============================================================
+
+# ---------- Python 虚拟环境 ----------
+# 判定核心：pyvenv.cfg 是任何 venv 的唯一标志文件
+venv/
+.venv/
+env/
+ENV/
+*_venv/
+pyvenv.cfg
+Scripts/
+Lib/site-packages/
+
+# ---------- Python 缓存与打包产物 ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.spec
+
+# ---------- Node 依赖 ----------
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- 密钥与凭据（极高风险，务必保留）----------
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa
+id_ed25519
+*.kdbx
+
+# ---------- 系统与编辑器 ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- 日志与临时文件 ----------
+*.log
+*.tmp
+~$*
