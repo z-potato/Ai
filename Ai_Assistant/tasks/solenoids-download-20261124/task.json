@@ -1,0 +1,12 @@
+{
+  "title": "Solenoids PDF批量下载及校验模块",
+  "objective": "生成一个完整Python模块downloader.py，定义download_all(items, root)返回results。items每项有id,relative_path,expected_size,url；url为主助手从Google Drive认证工具得到的短效HTTPS下载链接，不可打印或保存url。用urllib.request标准库读取，3线程；Path.resolve后验证目标严格在root内、拒绝绝对或..、保留子目录，已存在文件不得覆盖（本任务新目录，碰撞给失败）。下载到同目录.id.part临时文件，要求HTTP成功、字节数与expected_size相等、开头%PDF-，用fitz.open检查非零页并记录pages、sha256、bytes、id、relative_path、status。成功后原子改名，失败只记录异常类型不泄露URL。只请求一次无自动重试；不执行shell、不读取密钥。模块函数返回全部成功失败，不自称已经下载。artifacts仅该模块，其他数组全部空，完整合法JSON，代码尽量控制在2048tokens内。",
+  "acceptance_criteria": [
+    "仅在指定root内写入并保留层级，不覆盖已有目标",
+    "15个PDF的下载可逐项核对尺寸、PDF头、可解析页数与SHA256，失败明确记录",
+    "不输出或持久化认证下载URL，不自动循环重试，不虚报执行",
+    "完整合法JSON及可审查Python模块"
+  ],
+  "context_files": [],
+  "max_tokens": 1900
+}

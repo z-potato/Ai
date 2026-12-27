@@ -1,0 +1,8 @@
+PyQt6
+pandas
+opencv-python
+pytesseract
+pypdf
+openpyxl
+Pillow
+python-dotenv 

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知识服务 · NAS资料检索</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body><main><header><span class="badge">LOCAL KNOWLEDGE</span><h1>你的资料，随时可查。</h1><p>搜索 NAS 和本地资料，查看原文与出处。</p></header>
+<section id="login"><label for="token">访问令牌</label><div class="row"><input id="token" type="password" autocomplete="off" placeholder="粘贴 data/api_token.txt 中的令牌"><button id="connect">连接知识库</button></div><p class="muted">令牌文件位于 D:\Ai\Knowledge_Service\data，仅保留在当前页面内存中。</p></section>
+<section id="workspace" hidden><div class="row between"><div id="stats">读取中…</div><div><button id="scan" class="secondary">更新索引</button> <button id="logout" class="secondary">断开</button></div></div><div id="sources" class="muted"></div><p id="scan-info" class="muted"></p>
+<form id="search-form"><div class="row"><select id="source"><option value="">全部资料</option></select><input id="query" maxlength="500" required placeholder="例如：更新索引、报销流程、产品型号"><button>搜索</button></div></form>
+<p class="muted">当前使用关键词检索；结果为原文片段，保留出处。尚未接入语义问答或图片识别。</p><div id="results" aria-live="polite"></div>
+<details><summary>资料与解析情况</summary><div class="row"><button id="documents" class="secondary">加载 / 刷新</button><button id="previous" class="secondary">上一页</button><button id="next" class="secondary">下一页</button><span id="page-label"></span></div><div id="document-list"></div></details></section><p id="message" role="status"></p></main></body></html>

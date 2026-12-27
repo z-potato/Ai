@@ -1,0 +1,3 @@
+# Optional local speech recognition; tested with Python 3.11 and faster-whisper 1.2.1.
+faster-whisper==1.2.1
+websockets==15.0.1

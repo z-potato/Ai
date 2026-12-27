@@ -1,0 +1,13 @@
+{
+  "title": "CSS定向返工：完整短样式",
+  "objective": "上次CSS run def3f27e135a4ed3bf36731ed3b35bd8输出2048tokens被截断，未采纳。只重写完整dist/style.css，不超过3200字符，保持contract的所有核心类有基本布局，绿色白底旅行杂志、hero图、3卡片3照片、时间线预算、390px单列/无水平溢出、dialog和键盘focus。打印与细节样式主助手补，不必为每个类写重复样式。少用注释，保留足够手机与可访问性。返回合法完整JSON，artifacts仅此文件，summary一句短句，其余三个数组全部[]，不要解释。",
+  "acceptance_criteria": [
+    "完整CSS不截断并匹配页面核心类",
+    "具有宽屏/390px响应式、正文16px以上、图片和焦点样式",
+    "无外部依赖，五字段JSON合法"
+  ],
+  "context_files": [
+    "contract.md"
+  ],
+  "max_tokens": 1800
+}

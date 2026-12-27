@@ -1,0 +1,10 @@
+{
+  "title": "路线组件定向返工：照片按钮标签",
+  "objective": "render.js a922b3c8610d4fda8abcf854e6b596ed审核发现：照片按钮aria-label错误写成“放大地图：”，实际放大的是照片。只返回一个JSON文字替换补丁在summary中，明确原字符串和替换字符串；artifacts/findings/suggested_checks/limitations均[]。不重写完整JS，不改任何事实，不自称运行测试。",
+  "acceptance_criteria": [
+    "准确将照片按钮标签从放大地图改为放大照片，补丁不扩大范围",
+    "完整合法五字段JSON，没有虚假执行声明"
+  ],
+  "context_files": [],
+  "max_tokens": 350
+}

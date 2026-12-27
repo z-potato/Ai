@@ -1,0 +1,23 @@
+# 由原 venv 的 dist-info 记录导出，用于重建环境
+# 来源: D:\Ai\backup\Invoice\venv
+# 备注: backup\Invoice (Python 3.11.9)
+# 导出时间: 2026-12-27 13:38:53
+# 重建: python -m venv venv && venv\Scripts\pip install -r requirements.lock.txt
+
+et_xmlfile==2.0.0
+numpy==2.4.6
+opencv-python==5.1.0.95
+openpyxl==3.1.5
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+pip==26.3
+pypdf==7.2.0
+PyQt6_sip==13.13.1
+PyQt6-Qt6==6.12.1
+PyQt6==6.12.1
+pytesseract==0.3.13
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+setuptools==65.5.0
+tzdata==2026.6

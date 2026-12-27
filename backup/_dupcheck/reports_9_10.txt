@@ -1,0 +1,49 @@
+====================================================================================================
+2026-10\Ben Expense Report 2026-10.xlsx
+====================================================================================================
+[Expense] 52 x 11
+Expense Report 10/1/2026 -10/31/2026 |  |  |  |  |  |  |  |  |  | 
+Date | Category | Item | Amount (RMB) | Comment |  |  |  |  |  | 
+2026-10-31 00:00:00 | Office Supplies /Equipment | Monthly office amenities allowance | 268 | Monthly office (Sep) |  |  |  |  |  | 
+2026-10-31 00:00:00 | Office Supplies /Equipment | Ai API cost | 134 |  |  |  |  |  |  | 
+2026-10-31 00:00:00 | Communication Fee | Communication Fee | 270 | 2026-10 phone |  |  |  |  |  | 
+2026-10-31 00:00:00 | Travel Expense | Toll Fee | 320 | Travel in Sep |  |  |  |  |  | 
+2026-09-20 00:00:00 | Travel Expense | Travelling-self driving | 1154 | Shenzhen, meeting with Calton. |  |  |  |  |  | 
+2026-10-22 00:00:00 | Travel Expense | Travelling-self driving | 240 | DL, Duet FOT build |  |  |  |  |  | 
+2026-10-19 00:00:00 | Travel Expense | Travelling-self driving | 240 | DL, Duet FOT build |  |  |  |  |  | 
+2026-10-16 00:00:00 | Travel Expense | Travelling-self driving | 240 | DL, Duet FOT build |  |  |  |  |  | 
+2026-10-13 00:00:00 | Travel Expense | Travelling-self driving | 240 | DL, Duet FOT build |  |  |  |  |  | 
+2026-10-26 00:00:00 | Travel Expense | Travelling-self driving | 321.57 | Shanghai visit OED3 PCBA supplier Yifuer:  Taxi |  |  |  |  |  | 
+2026-10-26 00:00:00 | Travel Expense | Travelling-self driving | 551 | Shanghai visit OED3 PCBA supplier Yifuer:  Meal |  |  |  |  |  | 
+2026-10-26 00:00:00 | Travel Expense | Travelling-self driving | 1206.07 | Shanghai visit OED3 PCBA supplier Yifuer:  Hotel |  |  |  |  |  | 
+2026-10-26 00:00:00 | Travel Expense | Travelling-self driving | 2745 | Shanghai visit OED3 PCBA supplier Yifuer:  Flight |  |  |  |  |  | 
+2026-10-12 00:00:00 | Office Supplies /Equipment | Soldering Mask | 132.6 |  |  |  |  |  |  | 
+2026-10-09 00:00:00 | Office Supplies /Equipment | varnished wire | 75.8 |  |  |  |  |  |  | 
+2026-10-31 00:00:00 | Office Supplies /Equipment | EKG-LITE PCBA Sample | 787.96 |  |  |  |  |  |  | 
+2026-10-31 00:00:00 | Office Supplies /Equipment | Electronics components | 77.9 |  |  |  |  |  |  | 
+Total |  |  | 9003.9 |  |  |  |  |  |  | 
+
+====================================================================================================
+2026-9\Ben Expense Report 2026-9.xlsx
+====================================================================================================
+[Expense] 50 x 10
+Expense Report 9/1/2026 -9/30/2026 |  |  |  |  |  |  |  |  | 
+Date | Category | Item | Amount (RMB) | Comment |  |  |  |  | 
+2026-09-30 00:00:00 | Office Supplies /Equipment | Monthly office amenities allowance | 284 | Monthly office (Sep) |  |  |  |  | 
+2026-09-30 00:00:00 | Office Supplies /Equipment | Ai API cost | 134 |  |  |  |  |  | 
+2026-09-30 00:00:00 | Communication Fee | Communication Fee | 254 | 2026-9 phone |  |  |  |  | 
+2026-09-15 00:00:00 | Travel Expense | Designated Driving | 448 | NKI to HeT |  |  |  |  | 
+2026-09-30 00:00:00 | Travel Expense | Toll Fee | 1400 | Travel in Sep |  |  |  |  | 
+2026-09-30 00:00:00 | Travel Expense | Flight cancel fee | 263.88 | Cancle KCL trip |  |  |  |  | 
+2026-09-17 00:00:00 | Travel Expense | Travelling-self driving | 480 | HET, Support HAO |  |  |  |  | 
+2026-09-15 00:00:00 | Travel Expense | Travelling-self driving | 800 | NKI, Support HAO |  |  |  |  | 
+2026-09-11 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT for Tile EMC |  |  |  |  | 
+2026-09-10 00:00:00 | Travel Expense | Travelling-self driving | 240 | DL, Support Dan |  |  |  |  | 
+2026-09-09 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT for Tile EMC |  |  |  |  | 
+2026-09-08 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT for Tile EMC |  |  |  |  | 
+2026-09-07 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT for Tile EMC |  |  |  |  | 
+2026-09-04 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT for Tile EMC |  |  |  |  | 
+2026-09-27 00:00:00 | Office Supplies /Equipment | Magnifier for hand soldering | 181.72 |  |  |  |  |  | 
+2026-09-25 00:00:00 | Office Supplies /Equipment | USB to UART board | 108 |  |  |  |  |  | 
+1902-07-14 00:00:00 | Office Supplies /Equipment | D121BBV demo board, debuger and flash board | 605.1 |  |  |  |  |  | 
+Total |  |  | 7598.700000000001 |  |  |  |  |  | 

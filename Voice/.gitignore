@@ -1,0 +1,7 @@
+.env
+data/
+models/
+samples/
+outputs/
+__pycache__/
+*.log

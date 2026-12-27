@@ -1,0 +1,19 @@
+{
+  "expense_types": [
+    "差旅",
+    "办公用品",
+    "业务招待",
+    "其他"
+  ],
+  "amount_limits": {
+    "差旅": 5000,
+    "办公用品": 2000,
+    "业务招待": 3000,
+    "其他": 1000
+  },
+  "file_paths": {
+    "template": "./templates",
+    "output": "./output",
+    "logs": "./logs"
+  }
+}

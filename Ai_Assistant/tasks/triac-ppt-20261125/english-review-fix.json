@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "criterion": "Uses TRIAC G/A1 terminology with no emitter and preserves quadrant/polarity caveat",
+      "passed": false,
+      "evidence": "Revision invented R45/R46, U7 Q2 and RTG1, so its suggested sentence was rejected. Final deck was independently checked by the primary assistant against the source schematic and datasheet."
+    },
+    {
+      "criterion": "Correct IGT/IL/IH meanings and concise valid JSON",
+      "passed": true,
+      "evidence": "Revision invented R45/R46, U7 Q2 and RTG1, so its suggested sentence was rejected. Final deck was independently checked by the primary assistant against the source schematic and datasheet."
+    }
+  ],
+  "notes": "Final English deck independently verified: 9 slides, 9 English notes, 2 editable tables, no CJK text in XML. All nine slides rendered and visually reviewed. Original Chinese deck retained."
+}

@@ -1,0 +1,23 @@
+.env
+data/
+workspace/
+__pycache__/
+*.log
+models/
+.voice-venv/
+.voice_deps/
+
+# Python 虚拟环境（可移植性为零，一律不入库）
+venv/
+.venv/
+env/
+*_venv/
+
+# 系统与编辑器产物
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+
+# Node 依赖（pnpm/npm 生成物，不入库）
+node_modules/

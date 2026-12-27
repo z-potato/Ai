@@ -1,0 +1,12 @@
+{
+  "host": "127.0.0.1",
+  "port": 8770,
+  "scan_interval_seconds": 300,
+  "max_file_mb": 30,
+  "max_files_per_scan": 5000,
+  "max_document_chars": 1000000,
+  "sources": [
+    {"id": "nas", "name": "NAS资料", "path": "\\\\BenNAS\\Public\\Ai files"},
+    {"id": "demo", "name": "使用示例", "path": "./samples"}
+  ]
+}

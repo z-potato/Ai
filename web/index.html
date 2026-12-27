@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="jarvis-token" content="__TOKEN__"><title>JARVIS · 个人智能助理</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/voice/voice.css"><script defer src="/voice/voice.js"></script><script defer src="/app.js"></script></head>
+<body>
+<aside><a class="brand" href="/">J<span>Λ</span>RVIS<i>PERSONAL INTELLIGENCE</i></a><button id="new" class="new">＋ 新建对话</button><div class="section-label">对话记录</div><nav id="history"></nav><footer><span class="led"></span> 本地运行 · 私人工作空间<div id="workspace"></div></footer></aside>
+<main><header><div><span class="led"></span> 系统就绪 <span class="divider">/</span> <span id="model">连接配置中</span></div><div class="header-right"><!--VOICE_HEADER--><button id="memory">记忆</button><span class="version">V 0.1</span></div></header>
+<section id="welcome"><div class="eyebrow">YOUR PERSONAL AI COMPANION</div><div class="reactor"><div class="ring"></div><div class="core">J</div></div><h1>你好，随时为你待命<span>。</span></h1><p>从一个问题开始，让想法成为行动。</p><div class="suggestions"><button data-prompt="你好，贾维斯。请用中文介绍你自己，以及你能如何帮助我。"><b>开始认识</b><span>聊聊你能帮我做什么 ↗</span></button><button data-prompt="帮我把今天要做的事情梳理成计划。请先问我最重要的一件事。"><b>理清思路</b><span>一起安排今天的计划 ↗</span></button><button data-prompt="请先问我对什么领域感兴趣，然后用通俗的中文带我学习一个新知识。"><b>探索知识</b><span>学点感兴趣的新东西 ↗</span></button></div><div class="hint">中文对话 · 连续上下文 · 本地保存历史</div></section>
+<section id="messages" aria-live="polite"></section>
+<div class="composer-wrap"><div id="status" role="status"></div><form id="composer"><textarea id="input" rows="1" placeholder="告诉我，你想做什么？" aria-label="聊天消息" maxlength="20000"></textarea><div class="compose-bottom"><span>JARVIS <span class="muted">/ 中文助理</span></span><div><!--VOICE_TOOLBAR--><button type="submit" id="send" title="发送消息">↑</button></div></div></form><div class="footnote" id="voice-notice">Enter 发送 · Shift + Enter 换行 · 云端模式会向模型服务发送对话内容</div></div>
+</main><dialog id="memory-dialog"><div class="dialog-head"><h2>长期记忆</h2><button id="close-memory">关闭</button></div><p>告诉我“请记住……”，确认后保存；也可以要求忘记。</p><div id="memory-list"></div></dialog>
+<!--VOICE_SETTINGS--></body></html>

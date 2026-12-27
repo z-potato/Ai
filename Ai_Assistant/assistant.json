@@ -1,0 +1,8 @@
+{
+  "name": "DP",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com/chat/completions",
+  "max_tokens": 2048,
+  "max_input_token_estimate": 32768,
+  "timeout_seconds": 90
+}

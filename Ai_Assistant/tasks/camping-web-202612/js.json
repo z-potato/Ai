@@ -1,0 +1,14 @@
+{
+  "title": "网页交互与路线渲染",
+  "objective": "只交付dist/app.js。使用window.TRIPS与contract.md结构，默认选择yingde，生成#cards/#tabs及#detail，text内容安全转义；渲染照片（最多4张）/逐日timeline/线性stops/营地证据确认退路/预算分项与总额/来源。契约DOM匹配，照片click调用showModal，大图caption及真实source链接，close及backdrop关闭、原生Esc。选择路线按钮aria-pressed更新；#print打印；#copy异步clipboard成功后才提示成功，失败显示可选摘要供手动复制；6项清单用localStorage异常保护。新窗口来源链接rel noopener noreferrer。无额外第三方API，勿通过innerHTML注入未转义data字段。控制代码在2048tokens，必要时简化布局而非省略必需交互。",
+  "acceptance_criteria": [
+    "只交付指定模块，遵守契约DOM与data结构，无第三方依赖或密钥",
+    "具备任务明确要求的结构或交互，能由主助手独立运行验证",
+    "保留估算/待确认边界，不编造旅行事实与图片来源",
+    "合法完整JSON和完整文件，代码不截断"
+  ],
+  "context_files": [
+    "contract.md"
+  ],
+  "max_tokens": 2048
+}

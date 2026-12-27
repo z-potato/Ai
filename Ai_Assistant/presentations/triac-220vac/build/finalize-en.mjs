@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const root='D:/Ai/Ai_Assistant/presentations/triac-220vac';
+const skill='C:/Users/Administrator/.codex/plugins/cache/openai-primary-runtime/presentations/26.1123.11515/skills/presentations';
+const ref=path.join(root,'output/220VAC泵驱动_门极电流与R48选型.pptx');
+const {finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const r=await finalizePresentation({workspaceDir:root,candidatePath:path.join(root,'build/english-candidate.pptx'),finalPath:path.join(root,'output/220VAC_TRIAC_Pump_Driver_English.pptx'),pythonExecutable:'C:/Users/Administrator/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe',integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--validate-heading-fit','--require-native-table-slide','3','--require-native-table-slide','6'],explicitTotalSlideCount:9,requiredNativeTableOwnerSlides:[3,6],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'reference',families:['Microsoft YaHei'],referencePath:ref,referenceSha256:crypto.createHash('sha256').update(await fs.readFile(ref)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(root,'build/validation-english.json')});
+console.log(JSON.stringify({finalPath:r.finalPath,bytes:r.byteCount}));

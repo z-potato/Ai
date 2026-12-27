@@ -1,0 +1,16 @@
+﻿�ļ��޸�ʱ��: 2026-12-03 12:00:34.219366
+����: 14
+  Expense Report 10/1/2026 -10/31/2026 |  |  |  | 
+  Date | Category | Item | Amount (RMB) | Comment
+  2026-11-30 00:00:00 | Office Supplies /Equipment | Monthly office amenities allowance | 268 | Monthly office
+  2026-11-30 00:00:00 | Office Supplies /Equipment | Ai API cost | 134 | Monthly AI cost
+  2026-11-30 00:00:00 | Communication Fee | Communication Fee | 245.2 | 2026-10 phone
+  2026-11-30 00:00:00 | Travel Expense | Toll Fee | 570 | Travel in Nov
+  2026-11-30 00:00:00 | Travel Expense | Taxi | 241.7 | Travel in Nov
+  2026-11-06 00:00:00 | Travel Expense | Travelling-self driving | 160 | Hangzhou annual dinner
+  2026-11-06 00:00:00 | Travel Expense | Travelling-self Flight | 2520 | Hangzhou annual dinner
+  2026-11-06 00:00:00 | Travel Expense | Travelling meal | 201 | Hangzhou annual dinner
+  2026-11-04 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT DUET
+  2026-11-09 00:00:00 | Travel Expense | Travelling-self driving | 240 | Shunde lab for DUET GS RE testing
+  2026-11-26 00:00:00 | Travel Expense | Travelling-self driving | 480 | HeT DUET P4 rework review
+  Total |  |  | 5539.9 | 
