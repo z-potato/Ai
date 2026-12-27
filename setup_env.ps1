@@ -81,22 +81,30 @@ function Invoke-VenvBuild {
 
     $venvDir = Join-Path $projDir 'venv'
 
-    if ((Test-Path -LiteralPath $venvDir) -and $Force) {
-        Write-Host "  删除已有环境: $venvDir" -ForegroundColor Yellow
-        Remove-Item -LiteralPath $venvDir -Recurse -Force
+    $vpy = Join-Path $venvDir 'Scripts\python.exe'
+
+    # 判断现有环境是否可用：存在、且有 python.exe、且能真正启动。
+    # 仅有 pyvenv.cfg 不算数——基础解释器被卸载后目录还在，但解释器已失效。
+    $healthy = $false
+    if (Test-Path -LiteralPath $vpy) {
+        & $vpy -c "import sys" 2>$null | Out-Null
+        $healthy = ($LASTEXITCODE -eq 0)
     }
 
-    if (-not (Test-Path -LiteralPath $venvDir)) {
+    if ($healthy -and -not $Force) {
+        Write-Host "  环境可用，跳过（加 -Force 强制重建）" -ForegroundColor DarkGray
+    }
+    else {
+        if (Test-Path -LiteralPath $venvDir) {
+            $reason = if ($Force) { '按 -Force 重建' } else { '现有环境不可用，基础解释器缺失或路径失效' }
+            Write-Host "  删除旧环境：$reason" -ForegroundColor Yellow
+            Remove-Item -LiteralPath $venvDir -Recurse -Force
+        }
         Write-Host "  创建环境: $venvDir"
         & $Python -m venv $venvDir
         if ($LASTEXITCODE -ne 0) { throw "创建虚拟环境失败（解释器: $Python）" }
+        if (-not (Test-Path -LiteralPath $vpy)) { throw "创建后仍找不到 $vpy" }
     }
-    else {
-        Write-Host "  环境已存在，复用（加 -Force 可重建）" -ForegroundColor DarkGray
-    }
-
-    $vpy = Join-Path $venvDir 'Scripts\python.exe'
-    if (-not (Test-Path -LiteralPath $vpy)) { throw "找不到 $vpy，环境可能已损坏，请加 -Force 重建" }
 
     Write-Host "  升级 pip ..."
     & $vpy -m pip install --upgrade pip --quiet --disable-pip-version-check

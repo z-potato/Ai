@@ -40,20 +40,69 @@
 
 根目录脚本：`setup_env.ps1`（重建 venv）、`install_rules.ps1`（装 Git 防护）、`start.bat`（启动主程序）、`test_jarvis.py`（主程序测试）。
 
-## 首次上手（新电脑）
+## 新电脑部署（可整段复制执行）
 
-前置：安装 Python 3.11+ 和 Git for Windows。Python 不在 PATH 时，后续脚本用 `-Python` 指定解释器完整路径。
+前置：Git for Windows + Python 3.11 及以上。Python 不在 PATH 时，后续脚本用 `-Python` 传解释器完整路径。
+
+### 第 1 步 · 克隆并装防护规则
 
 ```powershell
 git clone git@github.com:z-potato/Ai.git D:\Ai
 cd D:\Ai
-.\install_rules.ps1     # 装全局忽略 + 启用提交拦截 + 自检
-.\setup_env.ps1         # 为 Invoice / Knowledge_Service / Voice 建 venv 装依赖
-copy .env.example .env  # 再填入密钥，没有密钥只能走本地 Ollama
-.\start.bat             # 启动主程序，自动打开浏览器
+.\install_rules.ps1
 ```
 
-`setup_env.ps1` 优先读取 `requirements.lock.txt`（版本精确），没有则用 `requirements.txt`，默认走清华镜像。加 `-Project Invoice` 只重建单个项目，加 `-Force` 强制重建。
+输出末尾必须出现 `忽略规则: 7 项通过, 0 项异常`，否则不要继续。
+
+### 第 2 步 · 判断是否需要虚拟环境
+
+**主程序不需要 venv。** 已实测：系统 Python 下 `import jarvis` 成功（`faster-whisper` 由 `importlib.util.find_spec` 懒加载），`python -m unittest -v test_jarvis.py` 6 项全部通过。按下表只装用得到的：
+
+| 要用什么 | 需要 venv | 装哪个项目 |
+|---|---|---|
+| 主程序、网页对话、云端模型、火山云语音 | ❌ 不需要 | — |
+| 本地离线语音识别（faster-whisper 模型） | ✅ | `Voice` |
+| NAS 知识检索 | ✅ | `Knowledge_Service` |
+| 报销助手 | ✅ | `Invoice` |
+| DP 委派 | ❌ 不需要（纯标准库） | — |
+
+只想先跑起来对话，可跳过第 3 步直接到第 5 步。
+
+### 第 3 步 · 按需建立虚拟环境
+
+```powershell
+.\setup_env.ps1                      # 三个项目全部
+.\setup_env.ps1 -Project Invoice     # 只建报销助手
+.\setup_env.ps1 -Project Voice       # 只建语音
+```
+
+脚本自行判断要不要动手：
+
+| 现有状态 | 脚本行为 |
+|---|---|
+| 环境不存在 | 创建并安装依赖 |
+| 环境存在且能启动 | 跳过，不重复下载 |
+| 环境存在但起不来（基础解释器被卸载、目录被拷到别处） | 自动删除后重建 |
+
+判定依据是实际执行 `venv\Scripts\python.exe -c "import sys"`，不看 `pyvenv.cfg` 是否存在。所以"目录还在、里面的 Python 已经废了"这类历史遗留环境也能自动修好，不必手动加 `-Force`。
+
+依赖清单优先用 `requirements.lock.txt`（版本精确），没有则用 `requirements.txt`，默认走清华镜像。其他参数：`-Force` 强制重建、`-Python "C:\Python311\python.exe"` 指定解释器、`-Mirror ""` 改回官方 PyPI。
+
+### 第 4 步 · 配密钥（可选）
+
+```powershell
+copy .env.example .env
+```
+
+不配也能启动，此时自动走本地 Ollama（需先启动 ollama）。密钥不随仓库同步，需从密码管理器或私有备份恢复。
+
+### 第 5 步 · 启动
+
+```powershell
+.\start.bat
+```
+
+浏览器自动打开 <http://127.0.0.1:8765>。改代码后的验证命令见下方[验证](#验证)一节。
 
 ## 运行时组件
 
@@ -104,8 +153,14 @@ Jarvis 从根目录 `.env` 读取（系统环境变量优先，`setdefault` 语�
 改完必须跑对应测试，不能只靠"看起来对"。
 
 ```powershell
-python -m unittest -v test_jarvis.py Voice.test_voice Voice.test_package
+# 主程序，无需 venv（实测 6 项全部通过）
+python -m unittest -v test_jarvis.py
+
+# 前端语法检查，需要 Node
 node --check web/app.js
+
+# 语音与知识服务：在各自的 venv 内运行
+.\Voice\venv\Scripts\python.exe -m unittest -v Voice.test_voice Voice.test_package
 ```
 
 `test_jarvis.py` 覆盖的是关键安全边界，不只是功能：路径逃逸与非法工具拒绝、审批拒绝与恢复、外部改动冲突检测、记忆持久化、上下文裁剪保留完整轮次、HTTP 鉴权与流式输出。改动 `safe_path`、`MUTATING`、`execute_pending`、`recent_context`、`Handler` 中任何一个都必须重跑。
