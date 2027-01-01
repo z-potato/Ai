@@ -1,7 +1,0 @@
-{
-  "title":"DP复核英文PPT技术术语",
-  "objective":"将现有9页中文可控硅泵驱动PPT改成全英文，主助手翻译并保留版式。请核对以下拟用术语和关键句是否准确，必要时给短小修订，不重写PPT：IGT=gate trigger current, IL=latching current, IH=holding current; Maximum IGT is the guaranteed upper limit of the minimum gate current needed for triggering, not a gate-current rating. After latching, no sustained external gate drive is required. The main current must reach IL before gate drive is removed. The device turns off below its actual IH; 40mA is the datasheet maximum, not a universal cutoff. IG≈(|v21|-VU-|VG|)/R48-|VG|/R51 applies only while U7 and the gate junction conduct and Q19 remains off. With assumed VU3V/VG1.3V/R51150Ω, needed v21 for IG35mA:150Ω10.85V,680Ω33.99V,1kΩ47.97V. 1kΩ is a candidate, not a validated final value. 311V/R48 is a conservative bound ignoring pump impedance and Q19 turn-on, not measured or sustained gate current. 输出summary用英文简短给出检查结论与最多3条必要措辞修改，artifacts/findings/suggested_checks/limitations都为空数组，不自称实测。",
-  "acceptance_criteria":["区分gate trigger/latching/holding三种电流，保留触发阈值最大保证值含义","保留公式适用状态及1kΩ候选而非定版结论，无虚构实测","合法完整JSON且英文输出简洁"],
-  "context_files":[],
-  "max_tokens":650
-}
