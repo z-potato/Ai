@@ -9,6 +9,12 @@
 - 仓库：`github.com:z-potato/Ai` ↔ 本地工作副本 `D:\Ai`
 - 规模：352 个受版本控制的文件，约 96 MB（不含依赖）
 
+## 双助手接续开发
+
+ChatGPT / Codex 在 `D:\Ai` 开发，DEEPSEEK-HARNESS 在 `D:\Ai_DP` 接续。两边各用独立 Git 工作树和分支，通过交接文件传递提交、验证证据和下一步。[交接入口](gpt_dp/HANDOFF.md) · [开发约定](AGENTS.md)
+
+`Ai_Assistant/` 仍提供原有的 DeepSeek API 草案委派，由主助手选择资料并验收。[DP 协作助手说明](Ai_Assistant/SKILL.md)
+
 ## 30 秒速览
 
 | 事实 | 内容 |
